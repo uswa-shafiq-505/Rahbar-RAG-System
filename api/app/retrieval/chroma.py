@@ -32,6 +32,7 @@ class ChromaRetriever(Retriever):
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
         self.collection_name: str = settings.collection
+        self.collection_metadata: dict[str, Any] | None = None
 
     def retrieve(self, question: str, k: int = 5) -> list[Passage]:
         """Embed question, query Chroma with superseded filter, and return top passages."""
@@ -59,6 +60,8 @@ class ChromaRetriever(Retriever):
                 port=self.settings.chroma_port,
             )
             collection = client.get_collection(name=self.collection_name)
+            raw_col_meta = getattr(collection, "metadata", None)
+            self.collection_metadata = dict(raw_col_meta) if isinstance(raw_col_meta, dict) else None
             res = collection.query(**query_kwargs)
         except Exception as exc:
             raise RuntimeError(f"retrieve: chroma query failed: {exc}") from exc
@@ -94,16 +97,21 @@ class ChromaRetriever(Retriever):
             page_raw = meta.get("page")
             page_val: int | None = int(page_raw) if page_raw is not None else None
 
-            passages.append(
-                Passage(
-                    chunk_id=str(chunk_id),
-                    text=str(doc_text),
-                    source=str(meta.get("source", "")),
-                    section=str(meta.get("section", "")),
-                    page=page_val,
-                    score=score,
-                )
+            passage = Passage(
+                chunk_id=str(chunk_id),
+                text=str(doc_text),
+                source=str(meta.get("source", "")),
+                section=str(meta.get("section", "")),
+                page=page_val,
+                score=score,
             )
+            doc_ver = meta.get("doc_version")
+            if doc_ver is not None and str(doc_ver):
+                object.__setattr__(passage, "doc_version", str(doc_ver))
+            doc_id = meta.get("doc_id")
+            if doc_id is not None and str(doc_id):
+                object.__setattr__(passage, "doc_id", str(doc_id))
+            passages.append(passage)
 
         passages.sort(key=lambda p: p.score, reverse=True)
         log.info("retrieve: question=%r k=%d hits=%d", question[:60], k, len(passages))

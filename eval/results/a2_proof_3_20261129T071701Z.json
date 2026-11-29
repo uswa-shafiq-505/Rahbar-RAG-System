@@ -1,0 +1,11 @@
+{
+  "proof": "proof_3_deleted_doc",
+  "chroma": "172.30.208.1:8001",
+  "collection": "a2_proof_3_fa9de69c",
+  "count_before": 2,
+  "deleted_doc_chunk_count": 1,
+  "expected_count_after": 1,
+  "count_after": 1,
+  "orphan_chunk_ids": [],
+  "status": "PASS"
+}

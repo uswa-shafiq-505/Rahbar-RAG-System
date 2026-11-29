@@ -1,0 +1,11 @@
+{
+  "proof": "proof_1_rerun_zero_chunks",
+  "chroma": "172.30.208.1:8001",
+  "collection": "a2_proof_1_6fa24aaa",
+  "chunks_stored_run1": 2,
+  "chunks_stored_run2": 0,
+  "chroma_count_run1": 2,
+  "chroma_count_run2": 2,
+  "all_docs_skipped_run2": true,
+  "status": "PASS"
+}

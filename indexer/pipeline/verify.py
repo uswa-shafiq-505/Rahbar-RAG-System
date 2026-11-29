@@ -97,7 +97,11 @@ def _doc_family(source: str, title: str | None = None) -> str:
     if title and title.strip():
         slug = re.sub(r"[^a-z0-9]+", "-", title.strip().lower()).strip("-")
         if slug:
-            return slug
+            if Path(source).suffix.lower() in {".md", ".txt"}:
+                # front-matter documents are versioned by year ("Fall 2026" -> "Fall 2027")
+                slug = re.sub(r"(?:^|-)20\d{2}(?:-\d{2})?(?=-|$)", "", slug).strip("-")
+            if slug:
+                return slug
     stem = Path(source).stem.lower()
     stem = re.sub(
         r"[-_](?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[-_])?20\d{2}(?:[-_]\d{2})?",
@@ -332,6 +336,8 @@ def _check_uniqueness(
             for key, meta in existing_docs.items():
                 if meta.embedding is None:
                     continue
+                if meta.doc_id == doc_id or key == doc_id:
+                    continue  # a changed document is never a duplicate of its own old version
                 # Skip older versions of the same logical doc family so upgrades can proceed.
                 is_same_doc = (meta.doc_id == doc_id) or (
                     meta.source is not None
@@ -372,6 +378,7 @@ def verify_document(
     embed_fn: Callable[[str], list[float]] | None = None,
     doc_embedding: list[float] | None = None,
     extraction_error: str | None = None,
+    completeness_issue: str | None = None,
 ) -> VerifyResult:
     """Run the four A1 checks. Return pass/fail with per-check reasons."""
     full_text = "\n".join(p.text for p in doc.pages)
@@ -380,6 +387,10 @@ def verify_document(
 
     quality = _check_quality(doc, full_text, extraction_error)
     completeness = _check_completeness(doc, full_text)
+    if completeness_issue and completeness.passed:
+        completeness = CheckOutcome(
+            passed=False, reason=completeness_issue, details={"file_level": True}
+        )
     recency, docs_to_archive = _check_recency(doc, doc_id, existing_docs)
     uniqueness, skipped = _check_uniqueness(
         doc=doc,
@@ -534,3 +545,35 @@ def run_verification_batch(
             results.append(result)
 
     return results
+
+
+_TERMINAL = (".", "!", "?", ")", '"', "'", "\u201d", "\u2019", "|", "]", "*")
+
+
+def file_completeness_issue(path: Path) -> str | None:
+    """File-level completeness for markdown/text documents, which carry their own front matter."""
+    if path.suffix.lower() != ".md":
+        return None
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except Exception:  # noqa: BLE001
+        return None
+    lines = raw.splitlines()
+    meta: dict[str, str] = {}
+    body = raw
+    if lines and lines[0].strip() == "---":
+        for i, line in enumerate(lines[1:], start=1):
+            if line.strip() == "---":
+                body = "\n".join(lines[i + 1:])
+                break
+            key, _, value = line.partition(":")
+            meta[key.strip()] = value.strip()
+    missing = [k for k in ("source", "doc_version") if not meta.get(k)]
+    if missing:
+        suffix = "" if meta else " (no front matter)"
+        return "missing required metadata: " + ", ".join(missing) + suffix
+    text = body.rstrip()
+    if text and not text.endswith(_TERMINAL):
+        tail = text[-30:].replace("\n", " ")
+        return f"truncated text: ends mid-sentence ('...{tail}')"
+    return None

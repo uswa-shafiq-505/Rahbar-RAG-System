@@ -1,0 +1,99 @@
+# The indexer is a Job, not startup code in the api (docs/adr/0001-indexer-as-job.md).
+# It runs once, writes Chroma, and exits. restartPolicy OnFailure + backoffLimit retry it a
+# few times (Chroma may still be starting) before the Job is marked Failed.
+# A Job's pod template cannot be edited in place: `make apply` deletes and re-creates it.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: indexer
+  namespace: rahbar
+  labels: {app: indexer, app.kubernetes.io/part-of: rahbar}
+spec:
+  backoffLimit: 4
+  activeDeadlineSeconds: 3600
+  template:
+    metadata:
+      labels: {app: indexer, app.kubernetes.io/part-of: rahbar}
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: indexer-sa
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: wait-for-chroma
+          image: rahbar-indexer:a3-verify
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - -c
+            - |
+              import time, urllib.request
+              for _ in range(90):
+                  try:
+                      urllib.request.urlopen("http://chroma:8000/api/v2/heartbeat", timeout=2)
+                      print("chroma is up")
+                      break
+                  except Exception as exc:
+                      print("waiting for chroma:", exc)
+                      time.sleep(2)
+              else:
+                  raise SystemExit("chroma never became reachable")
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+      containers:
+        - name: indexer
+          image: rahbar-indexer:a3-verify
+          imagePullPolicy: IfNotPresent
+          args: ["python", "-m", "pipeline.run"]
+          envFrom:
+            - configMapRef: {name: rahbar-config}
+          env:
+            - name: OLLAMA_HOST
+              value: "http://ollama:11434"
+            - name: CHROMA_COLLECTION
+              value: a3_demo
+            - name: CORPUS_DIR
+              value: /data/lake/demo
+            - name: OLLAMA_URL
+              value: "http://ollama:11434"
+          # Embedding a 40-page PDF (and OCR) holds far more memory than answering a query.
+          # Exit code 137 = OOMKilled: raise the limit, guided by `kubectl top pods`.
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 1536Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}     # OCR page images and pdf2image temp files
+            - {name: data, mountPath: /data}     # data lake, quarantine, archive, state, reports
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 1Gi}
+        - name: data
+          persistentVolumeClaim: {claimName: ragops-data}
+
+

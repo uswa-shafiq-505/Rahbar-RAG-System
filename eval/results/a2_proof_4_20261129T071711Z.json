@@ -1,0 +1,14 @@
+{
+  "proof": "proof_4_archive_restore",
+  "chroma": "172.30.208.1:8001",
+  "collection": "a2_proof_4_bc990d4d",
+  "chunk_id": "proof4-doc-0",
+  "hits_active": [
+    "proof4-doc-0"
+  ],
+  "hits_archived": [],
+  "hits_restored": [
+    "proof4-doc-0"
+  ],
+  "status": "PASS"
+}

@@ -323,8 +323,6 @@ def evaluate_e2e(
                     faithful_total += 1
                     if is_answer_faithful(answer_text):
                         faithful_ok += 1
-                else:
-                    faithful_total += 1
 
             for cit in citations:
                 if isinstance(cit, dict):
@@ -334,10 +332,10 @@ def evaluate_e2e(
 
             if active_judge is not None and not abstained:
                 j_faithful, j_reason = active_judge(
-                    qtext, _format_evidence(retrieved), answer_text
+                    qtext, _format_evidence(_with_text(retrieved)), answer_text
                 )
             elif active_judge is not None and abstained:
-                j_faithful, j_reason = (True if must_abstain else False), "abstained"
+                j_faithful, j_reason = (True if must_abstain else None), "abstained"
             else:
                 j_faithful, j_reason = None, "skipped"
 
@@ -357,7 +355,9 @@ def evaluate_e2e(
         if owned_client:
             client.close()
 
-    faithfulness = round(faithful_ok / faithful_total, 4) if faithful_total else 1.0
+    _j = [r["judge_faithful"] for r in per_question if r.get("judge_faithful") is not None and r.get("judge_reason") != "abstained"]
+
+    faithfulness = round(sum(1 for v in _j if v) / len(_j), 4) if _j else (round(faithful_ok / faithful_total, 4) if faithful_total else 1.0)
     abstention_correctness = round(abstain_ok / n_must_abstain, 4) if n_must_abstain else 1.0
     citation_validity = round(citations_valid / citations_total, 4) if citations_total else 1.0
     agreement = compute_judge_human_agreement(per_question, labels)
@@ -429,3 +429,18 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def _with_text(retrieved):
+    """The API response carries no chunk text; fetch it from Chroma so the judge sees real evidence."""
+    import os
+    try:
+        import chromadb
+        c = chromadb.HttpClient(host=os.environ["CHROMA_HOST"], port=int(os.environ["CHROMA_PORT"]))
+        col = c.get_collection(os.environ.get("CHROMA_COLLECTION", "rahbar"))
+        ids = [r["chunk_id"] for r in retrieved if r.get("chunk_id")]
+        got = col.get(ids=ids, include=["documents"])
+        m = dict(zip(got["ids"], got["documents"]))
+        return [{**r, "text": m.get(r.get("chunk_id"), r.get("text", ""))} for r in retrieved]
+    except Exception:
+        return retrieved

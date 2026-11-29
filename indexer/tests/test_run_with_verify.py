@@ -59,8 +59,18 @@ def _settings(tmp_path: Path, verify_enabled: bool = True) -> IndexerSettings:
     )
 
 
+
+def _vec_for(text: str) -> list[float]:
+    """Deterministic one-hot vector per text, so different documents are never near-duplicates."""
+    import hashlib
+    idx = int(hashlib.sha256(text.encode("utf-8")).hexdigest()[:8], 16) % 2048
+    v = [0.0] * 2048
+    v[idx] = 1.0
+    return v
+
+
 def _stub_embed(items: list[Chunk], _settings: IndexerSettings) -> list[list[float]]:
-    return [[1.0, 0.0, 0.0] for _ in items]
+    return [_vec_for(str(getattr(c, "text", c))) for c in items]
 
 
 def test_clean_doc_passes_and_is_chunked_embedded_stored(tmp_path: Path) -> None:

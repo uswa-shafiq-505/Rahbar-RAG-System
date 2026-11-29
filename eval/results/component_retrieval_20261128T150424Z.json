@@ -1,0 +1,309 @@
+{
+  "ts": "2026-11-28T15:04:24Z",
+  "embed_model": "nomic-embed-text",
+  "collection": "rahbar_e3",
+  "n_questions": 31,
+  "n_answerable": 22,
+  "n_must_abstain": 9,
+  "metrics": {
+    "recall_at_3": 0.727273,
+    "recall_at_5": 0.772727,
+    "mrr": 0.524242,
+    "ndcg_at_5": 0.583296
+  },
+  "noise_test": {
+    "recall_at_3_clean": 0.727273,
+    "recall_at_3_noisy": 0.681818,
+    "delta_r3": -0.045455,
+    "recall_at_5_clean": 0.772727,
+    "recall_at_5_noisy": 0.772727,
+    "delta_r5": 0.0,
+    "mrr_clean": 0.524242,
+    "mrr_noisy": 0.52803,
+    "delta_mrr": 0.003788,
+    "ndcg_at_5_clean": 0.583296,
+    "ndcg_at_5_noisy": 0.586693,
+    "delta_ndcg": 0.003397
+  },
+  "per_question": [
+    {
+      "id": "q001",
+      "type": "answerable",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_5": 0.693426,
+      "top1_score": 0.762088
+    },
+    {
+      "id": "q002",
+      "type": "answerable",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.333333,
+      "ndcg_at_5": 0.5,
+      "top1_score": 0.800646
+    },
+    {
+      "id": "q003",
+      "type": "answerable",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_5": 0.650921,
+      "top1_score": 0.789094
+    },
+    {
+      "id": "q004",
+      "type": "answerable",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.333333,
+      "ndcg_at_5": 0.5,
+      "top1_score": 0.839826
+    },
+    {
+      "id": "q005",
+      "type": "answerable",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.333333,
+      "ndcg_at_5": 0.5,
+      "top1_score": 0.737094
+    },
+    {
+      "id": "q006",
+      "type": "answerable",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 1.0,
+      "top1_score": 0.803317
+    },
+    {
+      "id": "q007",
+      "type": "answerable",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_5": 0.63093,
+      "top1_score": 0.719539
+    },
+    {
+      "id": "q008",
+      "type": "answerable",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 0.919721,
+      "top1_score": 0.772272
+    },
+    {
+      "id": "q009",
+      "type": "answerable",
+      "recall_at_3": 0.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.2,
+      "ndcg_at_5": 0.386853,
+      "top1_score": 0.733437
+    },
+    {
+      "id": "q010",
+      "type": "answerable",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 1.0,
+      "top1_score": 0.768898
+    },
+    {
+      "id": "q011",
+      "type": "answerable",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 0.919721,
+      "top1_score": 0.729888
+    },
+    {
+      "id": "q012",
+      "type": "answerable",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "ndcg_at_5": 0.63093,
+      "top1_score": 0.815369
+    },
+    {
+      "id": "q013",
+      "type": "answerable",
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_5": 0.0,
+      "top1_score": 0.682906
+    },
+    {
+      "id": "q014",
+      "type": "answerable",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 1.0,
+      "top1_score": 0.767689
+    },
+    {
+      "id": "q015",
+      "type": "answerable",
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_5": 0.0,
+      "top1_score": 0.657692
+    },
+    {
+      "id": "q016",
+      "type": "unanswerable",
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "ndcg_at_5": null,
+      "top1_score": 0.609644
+    },
+    {
+      "id": "q017",
+      "type": "unanswerable",
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "ndcg_at_5": null,
+      "top1_score": 0.687523
+    },
+    {
+      "id": "q018",
+      "type": "unanswerable",
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "ndcg_at_5": null,
+      "top1_score": 0.77034
+    },
+    {
+      "id": "q019",
+      "type": "unanswerable",
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "ndcg_at_5": null,
+      "top1_score": 0.649452
+    },
+    {
+      "id": "q020",
+      "type": "unanswerable",
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "ndcg_at_5": null,
+      "top1_score": 0.668048
+    },
+    {
+      "id": "q021",
+      "type": "hard",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.333333,
+      "ndcg_at_5": 0.5,
+      "top1_score": 0.760351
+    },
+    {
+      "id": "q022",
+      "type": "answerable",
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_5": 0.0,
+      "top1_score": 0.705569
+    },
+    {
+      "id": "q023",
+      "type": "answerable",
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_5": 0.0,
+      "top1_score": 0.694747
+    },
+    {
+      "id": "q024",
+      "type": "answerable",
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "mrr": 0.0,
+      "ndcg_at_5": 0.0,
+      "top1_score": 0.652867
+    },
+    {
+      "id": "q025",
+      "type": "unanswerable",
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "ndcg_at_5": null,
+      "top1_score": 0.64911
+    },
+    {
+      "id": "q026",
+      "type": "answerable",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 1.0,
+      "top1_score": 0.865326
+    },
+    {
+      "id": "q027",
+      "type": "answerable",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 1.0,
+      "top1_score": 0.813681
+    },
+    {
+      "id": "q028",
+      "type": "answerable",
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 1.0,
+      "top1_score": 0.823533
+    },
+    {
+      "id": "q029",
+      "type": "unanswerable",
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "ndcg_at_5": null,
+      "top1_score": 0.726882
+    },
+    {
+      "id": "q030",
+      "type": "unanswerable",
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "ndcg_at_5": null,
+      "top1_score": 0.684622
+    },
+    {
+      "id": "q031",
+      "type": "unanswerable",
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "mrr": null,
+      "ndcg_at_5": null,
+      "top1_score": 0.639412
+    }
+  ]
+}

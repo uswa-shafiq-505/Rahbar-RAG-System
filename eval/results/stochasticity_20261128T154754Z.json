@@ -1,0 +1,57 @@
+{
+  "ts": "2026-11-28T15:47:54Z",
+  "seed": 42,
+  "tolerance": 0.02,
+  "collection": "rahbar",
+  "pass": false,
+  "metrics": {
+    "recall_at_5": {
+      "run1": 1.0,
+      "run2": 1.0,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    "mrr": {
+      "run1": 0.444444,
+      "run2": 0.444444,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    "ndcg_at_5": {
+      "run1": 0.614782,
+      "run2": 0.614782,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    "faithfulness": {
+      "run1": 0.3333,
+      "run2": 0.3333,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    "abstention_correctness": {
+      "run1": 1.0,
+      "run2": 1.0,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    "citation_validity": {
+      "run1": 1.0,
+      "run2": 1.0,
+      "abs_diff": 0.0,
+      "pass": true
+    },
+    "latency_p50": {
+      "run1": 63574.14,
+      "run2": 43512.53,
+      "abs_diff": 20061.61,
+      "pass": false
+    },
+    "latency_p95": {
+      "run1": 201729.12,
+      "run2": 67166.93,
+      "abs_diff": 134562.19,
+      "pass": false
+    }
+  }
+}

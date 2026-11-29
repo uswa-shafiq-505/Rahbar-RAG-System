@@ -1,0 +1,15 @@
+﻿apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: chroma-from-indexer-temp
+  namespace: rahbar
+spec:
+  podSelector:
+    matchLabels: {app: chroma}
+  policyTypes: [Ingress]
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels: {app: indexer}
+    ports:
+    - {port: 8000, protocol: TCP}

@@ -1,0 +1,16 @@
+Report: eval/results/a1_cluster_batch_b_verify.jsonl
+
+document                               result     quality  complete  recency  unique   reason
+academic-rules-2026.md                 SKIPPED    pass     pass      pass     pass      [archives: academic-rules-2023]
+attendance-circular.md                 QUARANTINE pass     FAIL      pass     pass     completeness: truncated text: ends mid-sentence ('...arked absent for the 
+exam-reevaluation-procedure-2026.md    PASS       pass     pass      pass     pass     
+fees-2026.md                           SKIPPED    pass     pass      pass     pass     
+fees-2027.md                           PASS       pass     pass      pass     pass      [archives: fees-2026]
+laptop-loan-policy-2026.md             PASS       pass     pass      pass     pass     
+library-borrowing-rules-2026.md        PASS       pass     pass      pass     pass     
+notice-board-scrap.md                  QUARANTINE pass     FAIL      pass     pass     completeness: missing required metadata: source, doc_version (no front mat
+parking-permit-rules-2026.md           PASS       pass     pass      pass     pass     
+scanned-circular.pdf                   QUARANTINE FAIL     FAIL      FAIL     FAIL     quality: extraction failed: PdfStreamError: Stream has ended unexpect
+copy-of-first-base.md                  QUARANTINE pass     pass      FAIL     FAIL     recency: superseded_by:academic-rules-2026 (newer version 2026); uniqueness: exact duplicate of academic-rules-2023 (sha256=fc792c89154d)
+copy-of-last-base.txt                  QUARANTINE pass     pass      FAIL     FAIL     recency: superseded_by:fees-2027 (newer version 2027); uniqueness: exact duplicate of fees-2026 (sha256=b29928eb1b0d)
+first-base-web-version.md              QUARANTINE pass     pass      FAIL     FAIL     recency: superseded_by:academic-rules-2026 (newer version 2026); uniqueness: near-duplicate of academic-rules-2023 (cosine=0.9814)

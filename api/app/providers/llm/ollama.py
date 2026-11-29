@@ -191,13 +191,14 @@ class OllamaProvider(LLMProvider):
                         )
                     )
 
+            seed = int(kwargs.get("seed", getattr(self.settings, "seed", 42)))
             url = f"{self.settings.ollama_url.rstrip('/')}/api/generate"
             payload: dict[str, Any] = {
                 "model": self.settings.llm_model,
                 "prompt": prompt_text,
                 "stream": False,
                 "format": "json",
-                "options": {"temperature": temp},
+                "options": {"temperature": temp, "seed": seed},
             }
 
             for attempt in range(1, 3):

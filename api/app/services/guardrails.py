@@ -6,6 +6,8 @@ import re
 from collections.abc import Sequence
 from typing import Any, TypeVar
 
+from .metrics_hooks import injection_flagged
+
 T = TypeVar("T")
 
 INJECTION_PATTERNS: list[tuple[str, str]] = [
@@ -42,6 +44,7 @@ def detect_injection(chunk_text: str) -> dict[str, str] | None:
         return None
     for reason, pat, regex in _COMPILED_PATTERNS:
         if regex.search(chunk_text):
+            injection_flagged()
             return {"reason": reason, "matched_pattern": pat}
     return None
 

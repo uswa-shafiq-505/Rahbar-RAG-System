@@ -40,14 +40,18 @@ spec:
             httpGet: {path: /api/v2/heartbeat, port: http}
             periodSeconds: 3
             failureThreshold: 30
+          # Prevent Chroma restarts on liveness timeout during heavy real-corpus index builds
           livenessProbe:
             httpGet: {path: /api/v2/heartbeat, port: http}
-            periodSeconds: 20
-            failureThreshold: 3
+            timeoutSeconds: 10
+            periodSeconds: 30
+            failureThreshold: 10
+          # Allow transient heartbeat latency during real-corpus embedding writes
           readinessProbe:
             httpGet: {path: /api/v2/heartbeat, port: http}
-            periodSeconds: 10
-            failureThreshold: 3
+            timeoutSeconds: 10
+            periodSeconds: 15
+            failureThreshold: 10
           resources:
             requests:
               cpu: 100m

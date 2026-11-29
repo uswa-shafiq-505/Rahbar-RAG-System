@@ -288,6 +288,16 @@ def test_handbook_not_duplicate_of_itself() -> None:
     assert "duplicate_of" not in res.checks["uniqueness"].details
 
 
+
+def _vec_for(text: str) -> list[float]:
+    """Deterministic one-hot vector per text, so different documents are never near-duplicates."""
+    import hashlib
+    idx = int(hashlib.sha256(text.encode("utf-8")).hexdigest()[:8], 16) % 2048
+    v = [0.0] * 2048
+    v[idx] = 1.0
+    return v
+
+
 def test_existing_meta_not_populated_with_current_doc(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -333,7 +343,7 @@ def test_existing_meta_not_populated_with_current_doc(
         cfg,
         chroma_client=EmptyChroma(),
         extract_fn=extract,
-        embed_fn=lambda items, _s: [[1.0, 0.0, 0.0] for _ in items],
+        embed_fn=lambda items, _s: [_vec_for(str(getattr(c, 'text', c))) for c in items],
         store_fn=lambda chunks, _v, _s: len(chunks),
     )
 

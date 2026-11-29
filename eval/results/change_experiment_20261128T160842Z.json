@@ -1,0 +1,76 @@
+{
+  "ts": "2026-11-28T16:08:42Z",
+  "change_type": "top_k",
+  "baseline": {
+    "collection": "rahbar",
+    "label": "top_k=5"
+  },
+  "candidate": {
+    "collection": "rahbar",
+    "label": "top_k=8"
+  },
+  "metrics": {
+    "module": {
+      "baseline": {
+        "embedding_gap": 0.391443
+      },
+      "candidate": {
+        "embedding_gap": 0.391443
+      },
+      "delta": {
+        "embedding_gap": 0.0
+      }
+    },
+    "component": {
+      "baseline": {
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 0.444444,
+        "ndcg_at_5": 0.614782
+      },
+      "candidate": {
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 0.444444,
+        "ndcg_at_5": 0.614782
+      },
+      "delta": {
+        "recall_at_3": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0
+      }
+    },
+    "end_to_end": {
+      "baseline": {
+        "faithfulness": 0.3333,
+        "abstention_correctness": 1.0,
+        "citation_validity": 1.0,
+        "latency_p50": 48268.02,
+        "latency_p95": 80251.01
+      },
+      "candidate": {
+        "faithfulness": 0.3333,
+        "abstention_correctness": 1.0,
+        "citation_validity": 1.0,
+        "latency_p50": 46649.01,
+        "latency_p95": 68078.81
+      },
+      "delta": {
+        "faithfulness": 0.0,
+        "abstention_correctness": 0.0,
+        "citation_validity": 0.0,
+        "latency_p50": -1619.01,
+        "latency_p95": -12172.2
+      }
+    }
+  },
+  "verdict": "REJECT",
+  "gate_result": {
+    "pass": false,
+    "failures": [
+      "faithfulness: value=0.3333 limit=>= 0.800",
+      "latency p95 (s): value=68.07881 limit=<= 60.0"
+    ]
+  }
+}

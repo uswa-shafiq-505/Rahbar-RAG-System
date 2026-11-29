@@ -62,12 +62,17 @@ def load_existing_meta(chroma_client: Any, collection_name: str) -> dict[str, Do
     except Exception:  # noqa: BLE001
         return {}
     try:
-        result = collection.get(include=["metadatas"])
+        try:
+            result = collection.get(include=["metadatas", "embeddings"])
+        except Exception:  # noqa: BLE001
+            result = collection.get(include=["metadatas"])
     except Exception:  # noqa: BLE001
         return {}
     metadatas = (result or {}).get("metadatas") or []
+    embeddings = (result or {}).get("embeddings")
+    embeddings = [] if embeddings is None else embeddings
     existing: dict[str, DocumentMeta] = {}
-    for meta in metadatas:
+    for idx, meta in enumerate(metadatas):
         if not isinstance(meta, dict):
             continue
         source = str(meta.get("source") or "")
@@ -77,12 +82,16 @@ def load_existing_meta(chroma_client: Any, collection_name: str) -> dict[str, Do
             continue
         content_hash = str(meta.get("content_hash") or "")
         doc_version = str(meta["doc_version"]) if meta.get("doc_version") else None
+        raw_emb = embeddings[idx] if idx < len(embeddings) else None
+        emb = [float(x) for x in raw_emb] if raw_emb is not None else None
+        prev_emb = existing[doc_id].embedding if doc_id in existing else None
         existing[doc_id] = DocumentMeta(
             doc_id=doc_id,
             content_hash=content_hash,
             doc_version=doc_version,
             title=title,
             source=source or None,
+            embedding=prev_emb or emb,
             in_chroma=True,
         )
     return existing
@@ -156,6 +165,19 @@ def run_pipeline(
     if not documents:
         raise SystemExit(f"no documents found in {settings.corpus_dir}")
 
+    def _order_key(item: Any) -> tuple[int, str]:
+        # a file whose front matter names another source is a copy: process originals first
+        p = item[0]
+        declared = ""
+        if p.suffix.lower() in {".md", ".txt"}:
+            try:
+                declared = _front_matter(p).get("source", "")
+            except Exception:  # noqa: BLE001
+                declared = ""
+        return (0 if declared in ("", p.name) else 1, p.name)
+
+    documents = sorted(documents, key=_order_key)
+
     if not settings.verify_enabled:
         all_chunks: list[Chunk] = []
         for path, doc_version, superseded in documents:
@@ -178,10 +200,52 @@ def run_pipeline(
     report_path = Path(settings.verify_report_path) / f"verify-{_utc_now_iso()}.jsonl"
     report_path.parent.mkdir(parents=True, exist_ok=True)
 
+    def _verify_embed(text: str) -> list[float]:
+        probe = Chunk(id="__verify__", text=text, source="__verify__", section="", page=1)
+        vecs = active_embed([probe], settings)
+        return vecs[0] if vecs else []
+
     passed, skipped, quarantined, chunks_stored = 0, 0, 0, 0
+    prior_sources = {m.source for m in existing_meta.values() if m.source}
+    seen_sources: set[str] = set()
     for path, doc_version, superseded in documents:
-        doc = active_extract(str(path), doc_version, superseded)
-        vr = verify_document(doc, existing_meta, settings.verify_near_dup_threshold)
+        seen_sources.add(path.name)
+        try:
+            doc = active_extract(str(path), doc_version, superseded)
+        except Exception as exc:  # noqa: BLE001
+            reason = f"extraction failed: {type(exc).__name__}: {exc}"
+            skip = {"passed": None, "reason": "not evaluated (extraction failed)", "details": {}}
+            _append_jsonl(report_path, {
+                "doc_id": derive_doc_id(path.name), "source": path.name, "passed": False,
+                "checks": {
+                    "quality": {"passed": False, "reason": reason, "details": {}},
+                    "completeness": dict(skip), "recency": dict(skip), "uniqueness": dict(skip),
+                },
+                "quarantine_reason": reason, "docs_to_archive": [], "skipped": False,
+            })
+            if path.exists():
+                shutil.move(str(path), str(Path(settings.quarantine_dir) / path.name))
+            quarantined += 1
+            log("quarantined", source=path.name, reason=reason)
+            continue
+        seen_sources.add(getattr(doc, "source", None) or path.name)
+        from .verify import file_completeness_issue
+
+        full_text = "\n".join(p.text for p in doc.pages)
+        doc_vec = None
+        if full_text.strip():
+            try:
+                doc_vec = _verify_embed(full_text)
+            except Exception:  # noqa: BLE001
+                doc_vec = None
+        vr = verify_document(
+            doc,
+            existing_meta,
+            settings.verify_near_dup_threshold,
+            embed_fn=_verify_embed,
+            doc_embedding=doc_vec,
+            completeness_issue=file_completeness_issue(path),
+        )
         _append_jsonl(report_path, vr.model_dump())
         if not vr.passed:
             # Legit prior-quarantine / failed-doc handling: move to quarantine and skip indexing.
@@ -192,6 +256,13 @@ def run_pipeline(
         if vr.skipped:
             skipped += 1
             continue
+
+        if chroma_client is not None:
+            try:
+                chroma_client.get_collection(settings.collection).delete(
+                    where={"source": getattr(doc, "source", None) or path.name})
+            except Exception:  # noqa: BLE001
+                pass
 
         cleaned = clean(doc)
         cleaned.content_hash = doc.content_hash
@@ -213,6 +284,36 @@ def run_pipeline(
         # Record in existing_meta ONLY after verification and chunk/embed/store succeed.
         passed += 1
         existing_meta[vr.doc_id] = _doc_meta(doc, vr.doc_id)
+        if doc_vec is not None:
+            existing_meta[vr.doc_id].embedding = doc_vec
+        for old_id in vr.docs_to_archive:
+            old = existing_meta.get(old_id)
+            old_source = old.source if old and old.source else None
+            if chroma_client is None or not old_source:
+                continue
+            try:
+                col = chroma_client.get_collection(settings.collection)
+                got = col.get(where={"source": old_source}, include=["metadatas"])
+                ids = list(got.get("ids") or [])
+                if ids:
+                    col.update(ids=ids, metadatas=[{**m, "superseded": True} for m in got["metadatas"]])
+                    log("archived_superseded", source=old_source, superseded_by=path.name, chunks=len(ids))
+            except Exception:  # noqa: BLE001
+                pass
+            src_file = Path(settings.corpus_dir) / old_source
+            if src_file.exists():
+                archive_dir = Path(settings.quarantine_dir).parent / "archive"
+                archive_dir.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(src_file), str(archive_dir / old_source))
+
+    orphan_sources = sorted(prior_sources - seen_sources)
+    if chroma_client is not None and orphan_sources:
+        try:
+            chroma_client.get_collection(settings.collection).delete(
+                where={"$and": [{"source": {"$in": orphan_sources}}, {"superseded": False}]})
+            log("deleted_missing_documents", sources=orphan_sources)
+        except Exception:  # noqa: BLE001
+            pass
 
     log(
         "verify_summary",
