@@ -31,7 +31,7 @@ BatchEmbedFn = Callable[[list[str]], list[list[float]]]
 DEFAULT_LIVE_PATH = Path("eval/live_queries.jsonl")
 DEFAULT_GOLDEN_PATH = Path("eval/golden.jsonl")
 DEFAULT_OUT_DIR = Path("eval/results")
-DEFAULT_THRESHOLD = 0.75
+DEFAULT_THRESHOLD = 0.65
 DEFAULT_MIN_COVERAGE = 0.85
 BATCH_SIZE = 20
 

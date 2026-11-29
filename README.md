@@ -128,3 +128,11 @@ Ermish (RAG/Verification/Ingestion)
 **Observability**
 - `python3 scripts/trace.py <trace_id> --stdin`
 - `python3 scripts/trace_report.py --dir traces --since 24h` 
+
+## Assignment 03 (RAGOps): commands per part
+- A: `kubectl apply -f k8s/batch-b-ingest-job.yaml`; report: `python scripts/show_verify.py eval/results/a1_cluster_batch_b_verify.jsonl`; proofs: `python scripts/a2_proofs/proof_1_rerun_zero_chunks.py` (proof_2 to proof_4 likewise)
+- B: `PYTHONPATH=eval:. python -m ragops.suite --out eval/results --api-url http://localhost:8000 --collection rahbar --golden eval/golden.jsonl --seed 42`; on the cluster `kubectl apply -f k8s/eval-job.yaml`
+- C: candidate API `scripts/start_api.sh 8002 rahbar v2`, run the suite against :8002, then `python scripts/gate.py --results <dir> --baseline <baseline.json> --config config/gate.yaml` (exit 0 pass, 1 fail)
+- D: `python scripts/trace.py <trace_id> --file <traces.jsonl>`; summary `python scripts/trace_report.py --dir traces --since 24h`
+- E: `python -m eval.coverage --ollama-url http://$WINIP:11434` (threshold 0.65, exits 1 below 85 percent)
+- F: see k8s/README.md

@@ -6,7 +6,7 @@ col = chromadb.HttpClient(host=W, port=8001).get_collection("rahbar")
 labels = {}
 for l in open(lab):
     if l.strip():
-        d = json.loads(l); labels[d["question_id"]] = bool(d["human_faithful"])
+        d = json.loads(l); labels[d.get("question_id") or d.get("id") or d.get("qid")] = bool(d["human_faithful"])
 def emb(t): return httpx.post(O + "/api/embeddings", json={"model": "nomic-embed-text", "prompt": t}, timeout=300).json()["embedding"]
 def judge(q, ev, a):
     p = ("You judge whether an ANSWER is supported by EVIDENCE.\nReply JSON only: {\"faithful\": true|false, \"reason\": \"...\"}.\n"
