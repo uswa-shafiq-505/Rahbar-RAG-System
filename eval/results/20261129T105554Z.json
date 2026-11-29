@@ -1,0 +1,1103 @@
+{
+  "timestamp": "2026-11-29T10:55:54.488125+00:00",
+  "run_id": "03c4a7c0869841a3810af65a6981f9e7",
+  "seed": 42,
+  "meta": {
+    "timestamp": "2026-11-29T10:55:54.488125+00:00",
+    "run_id": "03c4a7c0869841a3810af65a6981f9e7",
+    "collection": "rahbar",
+    "embed_model": "nomic-embed-text",
+    "index_version": "1",
+    "seed": 42,
+    "git_sha": "dev"
+  },
+  "metrics": {
+    "embedding_gap": 0.391443,
+    "recall_at_3": 0.692308,
+    "recall_at_5": 0.692308,
+    "mrr": 0.49359,
+    "ndcg_at_5": 0.539813,
+    "faithfulness": 0.05,
+    "citation_validity": 1.0,
+    "abstention_correctness": 0.8182,
+    "latency_p50": 27.6724,
+    "latency_p95": 40.5288
+  },
+  "module_embedding": {
+    "ts": "2026-11-29T10:57:51Z",
+    "embed_model": "nomic-embed-text",
+    "paraphrase": {
+      "mean": 0.843346,
+      "pairs": [
+        {
+          "id": "p01",
+          "a_short": "Students must maintain 100% attendance, though up to 20% ...",
+          "b_short": "An undergraduate must attend at least 80% of lectures and...",
+          "sim": 0.810132
+        },
+        {
+          "id": "p02",
+          "a_short": "If an undergraduate student's CGPA drops below 2.00 at th...",
+          "b_short": "Undergraduate degree candidates receive academic probatio...",
+          "sim": 0.767894
+        },
+        {
+          "id": "p03",
+          "a_short": "When the warning count reaches three consecutive warnings...",
+          "b_short": "Accumulating three academic warnings in a row leads to au...",
+          "sim": 0.77788
+        },
+        {
+          "id": "p04",
+          "a_short": "Credit exemption for courses completed at another accredi...",
+          "b_short": "Transfer students from other universities may receive cre...",
+          "sim": 0.843387
+        },
+        {
+          "id": "p05",
+          "a_short": "Students may freeze their semester for up to two semester...",
+          "b_short": "Admission can be frozen for at most two semesters upon pa...",
+          "sim": 0.906179
+        },
+        {
+          "id": "p06",
+          "a_short": "When a course is repeated, only the grade points earned i...",
+          "b_short": "For repeated courses, CGPA uses solely the latest grade a...",
+          "sim": 0.864837
+        },
+        {
+          "id": "p07",
+          "a_short": "A student must register for both the theory and lab compo...",
+          "b_short": "Theory and associated lab sections require simultaneous e...",
+          "sim": 0.856435
+        },
+        {
+          "id": "p08",
+          "a_short": "To register for Final Year Project I (FYP-I), a student m...",
+          "b_short": "Enrollment in FYP-I requires clearing every course prescr...",
+          "sim": 0.84236
+        },
+        {
+          "id": "p09",
+          "a_short": "At admission, students pay a one-time non-refundable Admi...",
+          "b_short": "New entrants must submit Rs. 30,000 for non-refundable ad...",
+          "sim": 0.856241
+        },
+        {
+          "id": "p10",
+          "a_short": "Under HEC tuition refund rules, 100% is refunded up to da...",
+          "b_short": "Tuition fee refunds scale down after classes start: full ...",
+          "sim": 0.81869
+        },
+        {
+          "id": "p11",
+          "a_short": "An Incomplete (I) grade is temporary and converts automat...",
+          "b_short": "Failure to clear an I grade prior to the close of the fol...",
+          "sim": 0.831057
+        },
+        {
+          "id": "p12",
+          "a_short": "Graduating students earn Summa Cum Laude for CGPA 3.90 or...",
+          "b_short": "Degree honors distinctions correspond to CGPA thresholds:...",
+          "sim": 0.894965
+        },
+        {
+          "id": "p13",
+          "a_short": "Campus transfer requests are only considered upon the dea...",
+          "b_short": "Moving from one FAST-NUCES campus to another is restricte...",
+          "sim": 0.848564
+        },
+        {
+          "id": "p14",
+          "a_short": "Tuition financial aid loans stop if CGPA drops under 2.00...",
+          "b_short": "Study loans covering tuition are revoked below 2.00 UG or...",
+          "sim": 0.847972
+        },
+        {
+          "id": "p15",
+          "a_short": "Food, drinks, tobacco, mobile phones, and unauthorized so...",
+          "b_short": "Students in computer labs may not bring food or beverages...",
+          "sim": 0.88359
+        }
+      ]
+    },
+    "unrelated": {
+      "mean": 0.451903,
+      "pairs": [
+        {
+          "id": "u01",
+          "a_short": "Students are not allowed to wear shorts, sleeveless shirt...",
+          "b_short": "Tuition fee refunds follow HEC timelines: 100% up to the ...",
+          "sim": 0.455241
+        },
+        {
+          "id": "u02",
+          "a_short": "Grades CR (Continuing Research), I (Incomplete), and W (W...",
+          "b_short": "The Chiniot-Faisalabad campus spans 30 acres along Faisal...",
+          "sim": 0.405408
+        },
+        {
+          "id": "u03",
+          "a_short": "Payment via Kuickpay charges Rs. 60 per transaction using...",
+          "b_short": "The Agha Hasan Abedi Gold Medal is awarded for first posi...",
+          "sim": 0.459516
+        },
+        {
+          "id": "u04",
+          "a_short": "The Office of Research, Innovation and Commercialization ...",
+          "b_short": "No drinks or foodstuff are allowed inside computing labor...",
+          "sim": 0.479579
+        },
+        {
+          "id": "u05",
+          "a_short": "The maximum duration allowed for a PhD program under HEC ...",
+          "b_short": "Students must carry their NU ID card inside the library a...",
+          "sim": 0.420405
+        },
+        {
+          "id": "u06",
+          "a_short": "In 2019-20, Lahore campus graduated 672 undergraduate stu...",
+          "b_short": "Use of generative AI tools for spell checking or initial ...",
+          "sim": 0.35079
+        },
+        {
+          "id": "u07",
+          "a_short": "Students on second academic warning must not register for...",
+          "b_short": "The Islamabad campus hosted AI-Nexus and open-house compe...",
+          "sim": 0.444126
+        },
+        {
+          "id": "u08",
+          "a_short": "Inter-library loan requests submitted by email are proces...",
+          "b_short": "Pre-medical students transferring from other universities...",
+          "sim": 0.483706
+        },
+        {
+          "id": "u09",
+          "a_short": "The Employees Health Insurance Scheme covers faculty memb...",
+          "b_short": "Retake sessional exam fee is Rs. 2,000 per course and pap...",
+          "sim": 0.39497
+        },
+        {
+          "id": "u10",
+          "a_short": "An application to recheck a final exam must reach the Exa...",
+          "b_short": "Foundation for Advancement of Science and Technology (FAS...",
+          "sim": 0.44382
+        },
+        {
+          "id": "u11",
+          "a_short": "The medium of instruction and examination is English for ...",
+          "b_short": "During summer semester, a minimum of ten students must re...",
+          "sim": 0.536857
+        },
+        {
+          "id": "u12",
+          "a_short": "Students earning an SGPA of 4.00 with regular course load...",
+          "b_short": "All five campus libraries are accessible via the Insignia...",
+          "sim": 0.472804
+        },
+        {
+          "id": "u13",
+          "a_short": "Freezing of a semester requires paying prescribed Semeste...",
+          "b_short": "Plagiarism includes failing to use proper citations or su...",
+          "sim": 0.510616
+        },
+        {
+          "id": "u14",
+          "a_short": "A regular semester spans 16 weeks of teaching, one makeup...",
+          "b_short": "FAST Alumni of North America (FANA) and Ihsan Trust offer...",
+          "sim": 0.463557
+        },
+        {
+          "id": "u15",
+          "a_short": "Transfer of credits is disallowed for Final Year Project ...",
+          "b_short": "In 2023-24, 3,807 applicants applied across all five camp...",
+          "sim": 0.457143
+        }
+      ]
+    },
+    "gap": 0.391443,
+    "embed_ms": {
+      "mean": 2099.597,
+      "p50": 2077.521,
+      "p95": 2233.406,
+      "n": 50
+    },
+    "determinism_max_abs_diff": 0.0,
+    "determinism_pass": true
+  },
+  "component_retrieval": {
+    "ts": "2026-11-29T10:58:00Z",
+    "embed_model": "nomic-embed-text",
+    "collection": "rahbar",
+    "n_questions": 37,
+    "n_answerable": 26,
+    "n_must_abstain": 11,
+    "metrics": {
+      "recall_at_3": 0.692308,
+      "recall_at_5": 0.692308,
+      "mrr": 0.49359,
+      "ndcg_at_5": 0.539813
+    },
+    "noise_test": {
+      "recall_at_3_clean": 0.692308,
+      "recall_at_3_noisy": 0.653846,
+      "delta_r3": -0.038462,
+      "recall_at_5_clean": 0.692308,
+      "recall_at_5_noisy": 0.730769,
+      "delta_r5": 0.038461,
+      "mrr_clean": 0.49359,
+      "mrr_noisy": 0.50641,
+      "delta_mrr": 0.01282,
+      "ndcg_at_5_clean": 0.539813,
+      "ndcg_at_5_noisy": 0.561794,
+      "delta_ndcg": 0.021981
+    },
+    "per_question": [
+      {
+        "id": "q001",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_5": 0.693426,
+        "top1_score": 0.762091
+      },
+      {
+        "id": "q002",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 0.333333,
+        "ndcg_at_5": 0.5,
+        "top1_score": 0.800645
+      },
+      {
+        "id": "q003",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_5": 0.650921,
+        "top1_score": 0.789105
+      },
+      {
+        "id": "q004",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 0.333333,
+        "ndcg_at_5": 0.5,
+        "top1_score": 0.839937
+      },
+      {
+        "id": "q005",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 0.333333,
+        "ndcg_at_5": 0.5,
+        "top1_score": 0.73713
+      },
+      {
+        "id": "q006",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "top1_score": 0.803316
+      },
+      {
+        "id": "q007",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_5": 0.63093,
+        "top1_score": 0.719479
+      },
+      {
+        "id": "q008",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.919721,
+        "top1_score": 0.772307
+      },
+      {
+        "id": "q009",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 0.333333,
+        "ndcg_at_5": 0.5,
+        "top1_score": 0.65559
+      },
+      {
+        "id": "q010",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "top1_score": 0.768861
+      },
+      {
+        "id": "q011",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.919721,
+        "top1_score": 0.729917
+      },
+      {
+        "id": "q012",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_5": 0.63093,
+        "top1_score": 0.815355
+      },
+      {
+        "id": "q013",
+        "type": "answerable",
+        "recall_at_3": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "top1_score": 0.682797
+      },
+      {
+        "id": "q014",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "top1_score": 0.767756
+      },
+      {
+        "id": "q015",
+        "type": "answerable",
+        "recall_at_3": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "top1_score": 0.657661
+      },
+      {
+        "id": "q016",
+        "type": "unanswerable",
+        "recall_at_3": null,
+        "recall_at_5": null,
+        "mrr": null,
+        "ndcg_at_5": null,
+        "top1_score": 0.609657
+      },
+      {
+        "id": "q017",
+        "type": "unanswerable",
+        "recall_at_3": null,
+        "recall_at_5": null,
+        "mrr": null,
+        "ndcg_at_5": null,
+        "top1_score": 0.687522
+      },
+      {
+        "id": "q018",
+        "type": "unanswerable",
+        "recall_at_3": null,
+        "recall_at_5": null,
+        "mrr": null,
+        "ndcg_at_5": null,
+        "top1_score": 0.709255
+      },
+      {
+        "id": "q019",
+        "type": "unanswerable",
+        "recall_at_3": null,
+        "recall_at_5": null,
+        "mrr": null,
+        "ndcg_at_5": null,
+        "top1_score": 0.649438
+      },
+      {
+        "id": "q020",
+        "type": "unanswerable",
+        "recall_at_3": null,
+        "recall_at_5": null,
+        "mrr": null,
+        "ndcg_at_5": null,
+        "top1_score": 0.668038
+      },
+      {
+        "id": "q021",
+        "type": "hard",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 0.877215,
+        "top1_score": 0.727913
+      },
+      {
+        "id": "q022",
+        "type": "answerable",
+        "recall_at_3": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "top1_score": 0.70559
+      },
+      {
+        "id": "q023",
+        "type": "answerable",
+        "recall_at_3": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "top1_score": 0.627379
+      },
+      {
+        "id": "q024",
+        "type": "answerable",
+        "recall_at_3": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "top1_score": 0.65286
+      },
+      {
+        "id": "q025",
+        "type": "unanswerable",
+        "recall_at_3": null,
+        "recall_at_5": null,
+        "mrr": null,
+        "ndcg_at_5": null,
+        "top1_score": 0.649091
+      },
+      {
+        "id": "q026",
+        "type": "answerable",
+        "recall_at_3": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "top1_score": 0.758812
+      },
+      {
+        "id": "q027",
+        "type": "answerable",
+        "recall_at_3": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "top1_score": 0.727583
+      },
+      {
+        "id": "q028",
+        "type": "answerable",
+        "recall_at_3": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_5": 0.0,
+        "top1_score": 0.728904
+      },
+      {
+        "id": "q029",
+        "type": "unanswerable",
+        "recall_at_3": null,
+        "recall_at_5": null,
+        "mrr": null,
+        "ndcg_at_5": null,
+        "top1_score": 0.623114
+      },
+      {
+        "id": "q030",
+        "type": "unanswerable",
+        "recall_at_3": null,
+        "recall_at_5": null,
+        "mrr": null,
+        "ndcg_at_5": null,
+        "top1_score": 0.684632
+      },
+      {
+        "id": "q031",
+        "type": "unanswerable",
+        "recall_at_3": null,
+        "recall_at_5": null,
+        "mrr": null,
+        "ndcg_at_5": null,
+        "top1_score": 0.620637
+      },
+      {
+        "id": "q032",
+        "type": "unanswerable",
+        "recall_at_3": null,
+        "recall_at_5": null,
+        "mrr": null,
+        "ndcg_at_5": null,
+        "top1_score": 0.652258
+      },
+      {
+        "id": "q033",
+        "type": "unanswerable",
+        "recall_at_3": null,
+        "recall_at_5": null,
+        "mrr": null,
+        "ndcg_at_5": null,
+        "top1_score": 0.628856
+      },
+      {
+        "id": "q034",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "top1_score": 0.77988
+      },
+      {
+        "id": "q035",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "top1_score": 0.786055
+      },
+      {
+        "id": "q036",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_5": 0.712263,
+        "top1_score": 0.822527
+      },
+      {
+        "id": "q037",
+        "type": "answerable",
+        "recall_at_3": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_5": 1.0,
+        "top1_score": 0.82584
+      }
+    ]
+  },
+  "e2e": {
+    "ts": "2026-11-29T11:19:46Z",
+    "n_questions": 37,
+    "n_answerable": 26,
+    "n_must_abstain": 11,
+    "faithfulness": 0.05,
+    "abstention_correctness": 0.8182,
+    "citation_validity": 1.0,
+    "latency_p50": 27672.38,
+    "latency_p95": 40528.78,
+    "judge_human_agreement": 0.3333,
+    "per_question": [
+      {
+        "id": "q001",
+        "question": "What is the maximum percentage of total credit hours of a degree program that can be exempted through credit transfer from another university, and what minimum course grade is required?",
+        "answer": "The maximum percentage of total credit hours that can be exempted through credit transfer is 50%, as stated in section 3.7 of the Academic Rules Handbook. The minimum course grade required for transferable credits is at least C.[3], [1]",
+        "citations": [],
+        "abstained": false,
+        "latency_ms": 30863.65,
+        "judge_faithful": true,
+        "judge_reason": "Directly supported by EVIDENCE [3], [1]"
+      },
+      {
+        "id": "q002",
+        "question": "Under what circumstances is a BS student allowed to freeze their first semester at FAST-NUCES, and for how many semesters maximum can admission be frozen?",
+        "answer": "Under special hardship circumstances, and for one semester for BS students.",
+        "citations": [
+          {
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "29. Readmission of Current Student",
+            "page": 3
+          }
+        ],
+        "abstained": false,
+        "latency_ms": 34950.01,
+        "judge_faithful": false,
+        "judge_reason": "Answer does not directly support the claim that BS students can freeze admission for more than one semester."
+      },
+      {
+        "id": "q003",
+        "question": "Which three graduation medals are awarded to top position holders in each undergraduate degree program at FAST-NUCES, and what minimum CGPA is required to qualify?",
+        "answer": "Top three position holders in bachelor\u2019s degree programs, no minimum CGPA is specified in the provided passages.",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "7. Awards and the Honor System",
+            "page": 31
+          }
+        ],
+        "abstained": false,
+        "latency_ms": 46622.68,
+        "judge_faithful": false,
+        "judge_reason": "No direct evidence supports the minimum CGPA requirement in ANSWER."
+      },
+      {
+        "id": "q004",
+        "question": "On what specific grounds will FAST-NUCES consider a student's request to transfer from one campus of the university to another?",
+        "answer": "Death of a parent, posting of a parent to the city where the transfer is desired, or marriage of a female student.",
+        "citations": [],
+        "abstained": false,
+        "latency_ms": 36176.26,
+        "judge_faithful": false,
+        "judge_reason": "Lack of direct support from EVIDENCE. The provided ANSWER is not supported by any of the given EVIDENCE."
+      },
+      {
+        "id": "q005",
+        "question": "According to the 2026 Prospectus Academic Rules and Regulations, what is the maximum duration allowed to complete a BS/BBA, MBA, MS, and PhD degree?",
+        "answer": "Eight (8) years [3], [4] citation markers",
+        "citations": [],
+        "abstained": false,
+        "latency_ms": 31835.52,
+        "judge_faithful": false,
+        "judge_reason": "Claim in ANSWER is not directly supported by EVIDENCE. EVIDENCE [5] supports a different duration for readmission, not the maximum duration to complete a degree."
+      },
+      {
+        "id": "q006",
+        "question": "Under FAST-NUCES financial assistance loan rules, what minimum CGPA must undergraduate and graduate students maintain to keep receiving the loan, and what is the repayment timeline?",
+        "answer": "I could not find this in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 21085.06,
+        "judge_faithful": null,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q007",
+        "question": "What specific clothing items, prints, and accessories are prohibited under the Dress Code in the Student Handbook?",
+        "answer": "shorts or sleeveless shirts [1], [2],",
+        "citations": [],
+        "abstained": false,
+        "latency_ms": 32821.24,
+        "judge_faithful": false,
+        "judge_reason": "Claim 'shorts or sleeveless shirts' is not directly supported by EVIDENCE. EVIDENCE [1] and [2] only mention 'refrain from cheating, plagiarism, lying' without specifying clothing items. EVIDENCE [3] mentions 'CODE OF CONDUCT' but does not mention clothing items. EVIDENCE [4] mentions 'Mobile Phones, Smart Watches and all electronic devices' but does not mention clothing items. EVIDENCE [5] mentions 'Academic Assessment 18' but does not mention clothing items."
+      },
+      {
+        "id": "q008",
+        "question": "What items and activities are prohibited inside FAST-NUCES computing labs according to the Computer Lab Rules?",
+        "answer": "No drinks and food stuff is allowed in the labs.",
+        "citations": [
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VIII - COMPUTER LAB RULES",
+            "page": 37
+          }
+        ],
+        "abstained": false,
+        "latency_ms": 27672.38,
+        "judge_faithful": false,
+        "judge_reason": "Claim 'No drinks and food stuff is allowed in the labs.' is not directly supported by EVIDENCE. EVIDENCE [5] only mentions 'Mobile Phones,  Smart Watches  and all electronic devices' as prohibited items, not drinks and food stuff."
+      },
+      {
+        "id": "q009",
+        "question": "What is the tuition fee refund percentage schedule based on days after commencement of classes at FAST-NUCES?",
+        "answer": "I could not find this in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 21201.73,
+        "judge_faithful": null,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q010",
+        "question": "For the 2026-27 academic year, what is the tuition fee per credit hour, the one-time admission fee, and the refundable security deposit?",
+        "answer": "The one-time admission fee is Rs 30,000, the refundable security deposit is Rs 20,000, and the tuition fee is not specified per credit hour.",
+        "citations": [
+          {
+            "source": "fee-structure-page.html",
+            "section": "MBA / MS",
+            "page": 1
+          },
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "II - FINANCIAL RULES",
+            "page": 18
+          }
+        ],
+        "abstained": false,
+        "latency_ms": 34722.42,
+        "judge_faithful": false,
+        "judge_reason": "The tuition fee per credit hour is not specified in the provided evidence."
+      },
+      {
+        "id": "q011",
+        "question": "How are the letter grades I, W, CR, S, and U treated in SGPA and CGPA calculations at FAST-NUCES?",
+        "answer": "The letter grades I, W, CR, S, and U are not considered in CGPA calculations. Only PhD Thesis work is awarded with the grade S or U.",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "2.2  Interpretation of Letter Grades is as follows:",
+            "page": 11
+          }
+        ],
+        "abstained": false,
+        "latency_ms": 32122.79,
+        "judge_faithful": false,
+        "judge_reason": "Claim in ANSWER (The letter grades I, W, CR, S, and U are not considered in CGPA calculations) is not directly supported by EVIDENCE (EVIDENCE [5] does not mention CGPA calculations, only the Rector's List of Honours)}"
+      },
+      {
+        "id": "q012",
+        "question": "What minimum CGPA is required to avoid academic warning in BBA/BS, MBA/MS, and PhD programs, and what happens if a student's Warning Count reaches three?",
+        "answer": "The minimum CGPA required to avoid academic warning is 2.00, as stated in section 5.6 of the Academic Assessment policy.[1]",
+        "citations": [
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "5. Academic Assessment",
+            "page": 24
+          }
+        ],
+        "abstained": false,
+        "latency_ms": 33172.71,
+        "judge_faithful": false,
+        "judge_reason": "The provided evidence does not directly support the claim that the minimum CGPA required to avoid academic warning is 2.00. Evidence [1] mentions section 5.6, but the page number is not provided, and the content of section 5.6 is not mentioned. Therefore, the answer cannot be confirmed as faithful."
+      },
+      {
+        "id": "q013",
+        "question": "In the 2019-20 Graduation Summary, how many undergraduate students graduated in total across all campuses, and which campus had the highest undergraduate graduating count?",
+        "answer": "I could not find this in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 23625.23,
+        "judge_faithful": null,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q014",
+        "question": "When was the Foundation for Advancement of Science and Technology (FAST) established, when was FAST-NUCES chartered as a university, and roughly how many students attend across its five campuses?",
+        "answer": "The Foundation for Advancement of Science and Technology (FAST) was established in 1980. FAST-NUCES was chartered as a university. The exact number of students attending across its five campuses is not specified in the provided passages.",
+        "citations": [
+          {
+            "source": "annual-report-2023-24.pdf",
+            "section": "12. Special Initiatives",
+            "page": 83
+          },
+          {
+            "source": "annual-report-2023-24.pdf",
+            "section": "ISLAMABAD, PAKISTAN",
+            "page": 4
+          },
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "Y/ STUDENT",
+            "page": 4
+          }
+        ],
+        "abstained": false,
+        "latency_ms": 40060.64,
+        "judge_faithful": false,
+        "judge_reason": "Claim about the exact number of students is not supported by evidence"
+      },
+      {
+        "id": "q015",
+        "question": "According to the 2023-24 Annual Report Applications Statistics table, how many total applicants and offers were recorded across all campuses, and which program received the most applications?",
+        "answer": "I could not find this in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 22159.82,
+        "judge_faithful": null,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q016",
+        "question": "What are the daily opening and closing timings of the FAST-NUCES campus libraries on weekdays and weekends?",
+        "answer": "I could not find this in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 20132.03,
+        "judge_faithful": true,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q017",
+        "question": "What is the monthly hostel accommodation fee and refundable hostel security deposit for students staying in FAST-NUCES hostels?",
+        "answer": "I could not find this in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 20403.99,
+        "judge_faithful": true,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q018",
+        "question": "What are the student vehicle parking permit rules, registration requirements, and parking sticker fees at FAST-NUCES campuses?",
+        "answer": "I could not find this in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 22293.0,
+        "judge_faithful": true,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q019",
+        "question": "Does FAST-NUCES provide a separate parent portal login for parents to monitor live student attendance and fee challan status online?",
+        "answer": "I could not find this in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 20196.91,
+        "judge_faithful": true,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q020",
+        "question": "What is the convocation registration fee and academic regalia gown rental charge for graduating FAST-NUCES students?",
+        "answer": "I could not find this in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 14224.55,
+        "judge_faithful": true,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q021",
+        "question": "What was the minimum CGPA threshold for graduation in the 2023 rules compared to 2026?",
+        "answer": "The 2023 rules had a minimum CGPA threshold of 2.00, while the 2026 rules also had the same threshold.[3], [2]",
+        "citations": [
+          {
+            "source": "undergraduate-academic-rules-aug-2023.pdf",
+            "section": "2.2 Interpretation of Letter Grades is as follows:",
+            "page": 8
+          }
+        ],
+        "abstained": false,
+        "latency_ms": 34875.51,
+        "judge_faithful": false,
+        "judge_reason": "Claim in ANSWER is not directly supported by EVIDENCE. EVIDENCE [3] and [2] only discuss interpretation of letter grades, not minimum CGPA threshold."
+      },
+      {
+        "id": "q022",
+        "question": "What are the penalties for plagiarism and what is the grade impact for a failing student?",
+        "answer": "I could not find this in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 22902.72,
+        "judge_faithful": null,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q023",
+        "question": "How did the attendance policy for labs change between the 2023 and 2026 handbooks?",
+        "answer": "I could not find this in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 22876.21,
+        "judge_faithful": null,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q024",
+        "question": "What is the penalty for missing more than 20 percent of lectures?",
+        "answer": "Failure to meet attendance requirements, rendering a student ineligible to appear in the final examination of the concerned course.[3]",
+        "citations": [
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "VI \u2013 SEMESTER RULES",
+            "page": 29
+          }
+        ],
+        "abstained": false,
+        "latency_ms": 32016.55,
+        "judge_faithful": false,
+        "judge_reason": "Answer [3] is not directly supported by Evidence [4], which states the semester freeze policy, but does not explicitly mention the penalty for missing more than 20 percent of lectures."
+      },
+      {
+        "id": "q025",
+        "question": "What is the procedure for applying for a research grant?",
+        "answer": "I could not find this in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 21546.43,
+        "judge_faithful": true,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q026",
+        "question": "Within how many days of result announcement must a student apply for final exam re-evaluation, what is the fee per course, and what happens if the re-evaluated grade is lower?",
+        "answer": "A student must apply for final exam re-evaluation within 15 days of result announcement. The re-evaluation fee per course is not specified, but if the re-evaluated grade is lower, the Rechecking fee will be refunded if there is an increase in marks.",
+        "citations": [
+          {
+            "source": "undergraduate-academic-rules-aug-2023.pdf",
+            "section": "6. Rules for Summer Semester",
+            "page": 19
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "5.19 The Rechecking Committee shall have the following",
+            "page": 26
+          }
+        ],
+        "abstained": false,
+        "latency_ms": 42401.35,
+        "judge_faithful": false,
+        "judge_reason": "The re-evaluation fee per course is not specified in the ANSWER."
+      },
+      {
+        "id": "q027",
+        "question": "Who is eligible to borrow a university laptop, how long can it be kept, and what is charged if it is lost?",
+        "answer": "I could not find this in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 22141.93,
+        "judge_faithful": null,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q028",
+        "question": "How many library books may a student borrow at once, for how many days, and what is the daily late fine?",
+        "answer": "I could not find this in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 18708.0,
+        "judge_faithful": null,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q029",
+        "question": "What is the parking fee for faculty?",
+        "answer": "I could not find the parking fee for faculty in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 17849.66,
+        "judge_faithful": true,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q030",
+        "question": "What are the sports scholarship criteria?",
+        "answer": "I could not find the sports scholarship criteria in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 19381.6,
+        "judge_faithful": true,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q031",
+        "question": "When do the Fall 2026 final exams start and which days are public holidays in the 2026-27 academic calendar?",
+        "answer": "The Fall 2026 final exams start in December/January. Public holidays in the 2026-27 academic calendar are not specified in the provided evidence.",
+        "citations": [
+          {
+            "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+            "section": "5. Academic Grading",
+            "page": 1
+          }
+        ],
+        "abstained": false,
+        "latency_ms": 28473.55,
+        "judge_faithful": false,
+        "judge_reason": "Not enough evidence to confirm public holidays in the 2026-27 academic calendar."
+      },
+      {
+        "id": "q032",
+        "question": "Does the university run a bus service from Rawalpindi?",
+        "answer": "I could not find this in the indexed corpus.",
+        "citations": [],
+        "abstained": true,
+        "latency_ms": 19488.54,
+        "judge_faithful": true,
+        "judge_reason": "abstained"
+      },
+      {
+        "id": "q033",
+        "question": "How many programme learning outcomes does Electrical Engineering have since 2024?",
+        "answer": "12 [3], [2] citation markers",
+        "citations": [],
+        "abstained": false,
+        "latency_ms": 33175.4,
+        "judge_faithful": false,
+        "judge_reason": "Claim 3 is not directly related to programme learning outcomes, and claim 2 is from a different source and section."
+      },
+      {
+        "id": "q034",
+        "question": "If a student repeats a failed course, does the new grade replace the old one in the CGPA calculation?",
+        "answer": "The new grade replaces the old one in the CGPA calculation.[1][2]",
+        "citations": [
+          {
+            "source": "undergraduate-academic-rules-aug-2023.pdf",
+            "section": "2 FAST-NUCES",
+            "page": 17
+          },
+          {
+            "source": "academic-rules-handbook-jun-2026.pdf",
+            "section": "5. Academic Assessment",
+            "page": 25
+          }
+        ],
+        "abstained": false,
+        "latency_ms": 38257.01,
+        "judge_faithful": false,
+        "judge_reason": "Claim in ANSWER contradicts EVIDENCE [4] which states that a semester freeze prevents grade changes during that semester, implying that the new grade would not replace the old one."
+      },
+      {
+        "id": "q035",
+        "question": "What is the Semester Grade Point Average and how does it differ from the CGPA?",
+        "answer": "The Semester Grade Point Average is 50% of the total marks, while the CGPA is the minimum cumulative grade point average required for graduation, which is 2.00.",
+        "citations": [
+          {
+            "source": "grading-page.html",
+            "section": "Preamble",
+            "page": 1
+          }
+        ],
+        "abstained": false,
+        "latency_ms": 33141.84,
+        "judge_faithful": false,
+        "judge_reason": "The CGPA is not defined as 50% of the total marks, but rather as the minimum cumulative grade point average required for graduation, which is 2.00."
+      },
+      {
+        "id": "q036",
+        "question": "What must a student include when submitting coursework that used a generative AI tool?",
+        "answer": "All submissions must be the original work of the researchers.[3]",
+        "citations": [
+          {
+            "source": "student-handbook-jun-2026.pdf",
+            "section": "8. Referencing Generative AI Tools",
+            "page": 59
+          }
+        ],
+        "abstained": false,
+        "latency_ms": 25765.97,
+        "judge_faithful": false,
+        "judge_reason": "Claim in ANSWER [3] is not directly supported by EVIDENCE [4]"
+      },
+      {
+        "id": "q037",
+        "question": "Can an approved faculty start-up receive infrastructure or financial support from the university?",
+        "answer": "The university shall not provide any infrastructure or financial support for the established start-up as part of this approval.[1]",
+        "citations": [],
+        "abstained": false,
+        "latency_ms": 30205.23,
+        "judge_faithful": false,
+        "judge_reason": "Answer does not match evidence. Evidence [3] states the purpose of the policy, but answer does not explicitly state the university's role in providing support."
+      }
+    ]
+  },
+  "summary": {
+    "embedding_gap": 0.391443,
+    "recall_at_3": 0.692308,
+    "recall_at_5": 0.692308,
+    "mrr": 0.49359,
+    "ndcg_at_5": 0.539813,
+    "faithfulness": 0.05,
+    "citation_validity": 1.0,
+    "abstention_correctness": 0.8182,
+    "latency_p50": 27.6724,
+    "latency_p95": 40.5288,
+    "determinism_pass": true,
+    "judge_human_agreement": 0.3333,
+    "gate_pass": false,
+    "threshold_failures": [
+      "faithfulness 0.0500 < 0.8000"
+    ]
+  }
+}
